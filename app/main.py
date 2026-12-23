@@ -3,7 +3,7 @@ from pathlib import Path
 import joblib
 from fastapi import FastAPI
 
-from .schemas import PredictionInput
+from .schemas import PredictionInput, PredictionResponse
 
 MODEL_PATH = Path(__file__).resolve().parents[1] / "model" / "heart_model.joblib"
 bundle = joblib.load(MODEL_PATH)
@@ -28,3 +28,11 @@ def health() -> dict[str, str]:
 @app.get("/info")
 def info() -> dict[str, str | list[str]]:
     return {"model_type": type(model).__name__, "features": features}
+
+
+@app.post("/predict")
+def predict(payload: PredictionInput) -> PredictionResponse:
+    """Return true when the model predicts class 1."""
+    row = [getattr(payload, name) for name in features]
+    prediction = model.predict([row])[0]
+    return PredictionResponse(heart_disease=bool(prediction == 1))
