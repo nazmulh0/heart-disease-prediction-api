@@ -23,6 +23,12 @@ def test_model_info():
     assert response.json() == {"model_type": "RandomForestClassifier", "features": FEATURES}
 
 
+def test_root_redirects_to_swagger():
+    response = client.get("/", follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["location"] == "/docs"
+
+
 def test_swagger():
     assert "Swagger UI" in client.get("/docs").text
     paths = client.get("/openapi.json").json()["paths"]
