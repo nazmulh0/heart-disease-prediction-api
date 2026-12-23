@@ -1,11 +1,16 @@
 # Heart Disease Prediction API
 
+[Live API on Render](https://hdp-api-xgai.onrender.com) · [Swagger UI](https://hdp-api-xgai.onrender.com/docs) · [Health check](https://hdp-api-xgai.onrender.com/health) · [Model info](https://hdp-api-xgai.onrender.com/info)
+
 Ostad Module 17 assignment. This FastAPI app uses a Random Forest classifier
 to predict the binary target in the [Kaggle Heart Disease Dataset](https://www.kaggle.com/datasets/johnsmith88/heart-disease-dataset).
 The Docker image includes the trained model, so you can run the API without
 downloading the dataset or training anything.
 
 Use synthetic inputs only. This course demo is unsuitable for diagnosis or medical decisions.
+
+The root URL redirects to Swagger UI. The first request after a period of
+inactivity may take a minute while the free Render service starts up.
 
 ## Run with Docker
 
@@ -46,6 +51,8 @@ curl -X POST "$BASE_URL/predict" \
   }'
 ```
 
+To test the deployed service, replace the first line with
+`BASE_URL=https://hdp-api-xgai.onrender.com`.
 The included model returns `{"heart_disease":true}` for this example.
 Following the dataset description, class 1 maps to `true` and class 0 to
 `false`. All 13 numeric fields are required. Missing fields, unknown fields
